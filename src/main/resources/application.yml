@@ -1,0 +1,35 @@
+# Every secret comes from an environment variable. Never commit keys or webhook credentials.
+spring:
+  application:
+    name: saas-billing-chargebee
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/billing}
+    username: ${DATABASE_USERNAME:billing}
+    password: ${DATABASE_PASSWORD:billing}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+billing:
+  mode: ${BILLING_MODE:OFF}                       # OFF, ALLOWLIST or ON
+  allowlist: ${BILLING_ALLOWLIST:}                # account ids billed in ALLOWLIST mode
+  app-base-url: ${APP_BASE_URL:http://localhost:8080}
+  trial-days: 30
+  trial-slots: 1
+  free-slot-days: 30
+  grace-after-trial-days: 8
+  grace-after-plan-days: 30
+  min-charge:                                     # smallest unit: 500 = $5.00 / ₹5.00
+    USD: 500
+    INR: 50000
+  chargebee:
+    site: ${CHARGEBEE_SITE:}                      # e.g. your-site-test
+    api-key: ${CHARGEBEE_API_KEY:}
+    webhook-username: ${CHARGEBEE_WEBHOOK_USERNAME:}
+    webhook-password: ${CHARGEBEE_WEBHOOK_PASSWORD:}
+    customer-id-prefix: acct-
+    extra-slot-item-id: extra-slot
+    default-currency: USD
+    currency-by-country:
+      INR: [IN]
